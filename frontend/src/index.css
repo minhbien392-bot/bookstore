@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "hihibookstore";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fffefa;
+  --color-base-200: #f6f2e9;
+  --color-base-300: #e5ddd0;
+  --color-base-content: #1c1917;
+  --color-primary: #1b4d3e;
+  --color-primary-content: #faf7f0;
+  --color-secondary: #b84a27;
+  --color-secondary-content: #ffffff;
+  --color-accent: #c87d1a;
+  --color-accent-content: #1c1917;
+  --color-neutral: #2b2622;
+  --color-neutral-content: #f6f2e9;
+  --color-info: #0e7490;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #1c1917;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.625rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* ==========================================================================
+   Design Token Architecture (Primitives -> Semantic -> Component)
+   ========================================================================== */
+:root {
+  /* Layer 1: Primitives */
+  --hh-ivory-50: #fffefa;
+  --hh-linen-100: #f6f2e9;
+  --hh-stone-200: #ebe4d6;
+  --hh-stone-300: #dfd5c4;
+  --hh-ink-900: #1c1917;
+  --hh-ink-700: #44403c;
+  --hh-ink-500: #5e574e;
+  --hh-forest-700: #1b4d3e;
+  --hh-forest-800: #143b2f;
+  --hh-forest-100: #e7f0ec;
+  --hh-terracotta-600: #b84a27;
+  --hh-terracotta-700: #9a3b1d;
+  --hh-terracotta-100: #faece6;
+  --hh-ochre-600: #b4690e;
+  --hh-ochre-400: #e09f2d;
+
+  /* Spacing & Radii Primitives */
+  --hh-space-1: 0.25rem;
+  --hh-space-2: 0.5rem;
+  --hh-space-3: 0.75rem;
+  --hh-space-4: 1rem;
+  --hh-space-6: 1.5rem;
+  --hh-space-8: 2rem;
+  --hh-space-12: 3rem;
+  --hh-radius-sm: 0.5rem;
+  --hh-radius-md: 0.75rem;
+  --hh-radius-lg: 1rem;
+  --hh-radius-xl: 1.375rem;
+
+  /* Layer 2: Semantic Tokens */
+  --hh-surface-canvas: var(--hh-linen-100);
+  --hh-surface-card: var(--hh-ivory-50);
+  --hh-surface-muted: var(--hh-stone-200);
+  --hh-border-subtle: var(--hh-stone-300);
+  --hh-text-primary: var(--hh-ink-900);
+  --hh-text-secondary: var(--hh-ink-500);
+  --hh-success-ink: #166534;
+  --hh-brand-primary: var(--hh-forest-700);
+  --hh-brand-primary-hover: var(--hh-forest-800);
+  --hh-brand-accent: var(--hh-terracotta-600);
+  --hh-brand-accent-hover: var(--hh-terracotta-700);
+
+  /* Elevation & Motion */
+  --hh-shadow-card: 0 2px 10px -2px rgb(28 25 23 / 0.06), 0 1px 3px 0 rgb(28 25 23 / 0.04);
+  --hh-shadow-lift: 0 12px 28px -8px rgb(28 25 23 / 0.14), 0 4px 10px -4px rgb(28 25 23 / 0.06);
+  --hh-shadow-book: 6px 10px 24px -6px rgb(20 59 47 / 0.28), 0 2px 6px rgb(28 25 23 / 0.12);
+  --hh-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hh-duration-fast: 150ms;
+  --hh-duration-base: 220ms;
+
+  /* Layer 3: Component Tokens */
+  --hh-header-height: 4.25rem;
+  --hh-card-bg: var(--hh-surface-card);
+  --hh-card-border: var(--hh-border-subtle);
+  --hh-card-radius: var(--hh-radius-lg);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --hh-header-height: 7.75rem;
+  }
+}
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: calc(var(--hh-header-height) + 1.25rem);
+    background-color: var(--hh-surface-canvas);
+    color: var(--hh-text-primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    caret-color: var(--hh-brand-primary);
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--hh-forest-700);
+    color: var(--hh-ivory-50);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--hh-brand-primary);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  .input::placeholder,
+  .textarea::placeholder {
+    color: var(--hh-ink-500);
+    opacity: 1;
+  }
+}
+
+/* Custom utility patterns grounded in bookstore design tokens */
+.hh-surface-card {
+  background-color: var(--hh-card-bg);
+  border: 1px solid var(--hh-card-border);
+  border-radius: var(--hh-card-radius);
+  box-shadow: var(--hh-shadow-card);
+}
+
+.hh-book-shadow {
+  box-shadow: var(--hh-shadow-book);
+}
+
+.hh-card-interactive {
+  transition:
+    transform var(--hh-duration-base) var(--hh-ease-out),
+    box-shadow var(--hh-duration-base) var(--hh-ease-out),
+    border-color var(--hh-duration-fast) ease;
+}
+
+@media (hover: hover) {
+  .hh-card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hh-shadow-lift);
+    border-color: color-mix(in srgb, var(--hh-brand-primary) 35%, var(--hh-card-border));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-card-interactive,
+  .hh-card-interactive:hover,
+  .group:hover img {
+    transition: none;
+    transform: none;
+  }
+
+  .animate-pulse,
+  .animate-spin {
+    animation-duration: 3s;
+  }
+}
+
+/* Crisp custom scrollbars matching warm linen palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--hh-linen-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--hh-ink-500) 35%, transparent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--hh-ink-500) 55%, transparent);
+}

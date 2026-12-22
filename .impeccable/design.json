@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T01:45:00+07:00",
+  "title": "Design System: HiHIBookstore",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Bookcloth Forest",
+        "canonical": "#1b4d3e",
+        "tonalRamp": ["#0b221b", "#143b2f", "#1b4d3e", "#2b6b57", "#4c8b76", "#87b5a5", "#c5dfd6", "#e7f0ec"]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Bookmark Terracotta",
+        "canonical": "#b84a27",
+        "tonalRamp": ["#4d1c0d", "#7a2d15", "#9a3b1d", "#b84a27", "#d46a47", "#e6967c", "#f3c7b8", "#faece6"]
+      },
+      "accent": {
+        "role": "accent",
+        "displayName": "Reading Gold",
+        "canonical": "#c87d1a",
+        "tonalRamp": ["#4a2c05", "#7a4a09", "#a3630d", "#c87d1a", "#e09f2d", "#edc067", "#f7dea3", "#fdf4dc"]
+      },
+      "neutral-canvas": {
+        "role": "neutral",
+        "displayName": "Unbleached Linen",
+        "canonical": "#f6f2e9",
+        "tonalRamp": ["#1c1917", "#44403c", "#5e574e", "#8c8377", "#bfb5a6", "#dfd5c4", "#ebe4d6", "#f6f2e9"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Bricolage Grotesque", "purpose": "Editorial hero and major storefront section headlines." },
+      "heading": { "displayName": "Bricolage Grotesque", "purpose": "Card titles, modal headers, and admin page headings." },
+      "body": { "displayName": "Be Vietnam Pro", "purpose": "Crisp Vietnamese body copy, form inputs, navigation, and data tables." },
+      "mono": { "displayName": "JetBrains Mono", "purpose": "ISBN codes, voucher codes, and numeric order identifiers." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 2px 10px -2px rgb(28 25 23 / 0.06), 0 1px 3px 0 rgb(28 25 23 / 0.04)", "purpose": "Baseline surface elevation on linen ground." },
+      { "name": "lift", "value": "0 12px 28px -8px rgb(28 25 23 / 0.14), 0 4px 10px -4px rgb(28 25 23 / 0.06)", "purpose": "Interactive hover elevation for book and category cards." },
+      { "name": "book", "value": "6px 10px 24px -6px rgb(20 59 47 / 0.28), 0 2px 6px rgb(28 25 23 / 0.12)", "purpose": "Hero book jacket shadow on BookDetailPage." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Card hover lift and subtle cover zoom transitions (150-220ms)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary storefront and admin submit action in Bookcloth Forest.",
+      "html": "<button class=\"ds-btn-primary\">Khám phá tủ sách</button>",
+      "css": ".ds-btn-primary { background: #1b4d3e; color: #fffefa; padding: 10px 20px; border-radius: 12px; border: none; font-weight: 600; transition: background 0.15s; cursor: pointer; } .ds-btn-primary:hover { background: #143b2f; } .ds-btn-primary:focus-visible { outline: 2px solid #1b4d3e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Terracotta CTA Button",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "High-contrast purchase or hero primary CTA in Bookmark Terracotta.",
+      "html": "<button class=\"ds-btn-cta\">Mua ngay</button>",
+      "css": ".ds-btn-cta { background: #b84a27; color: #ffffff; padding: 12px 24px; border-radius: 12px; border: none; font-weight: 600; transition: background 0.15s; cursor: pointer; } .ds-btn-cta:hover { background: #9a3b1d; } .ds-btn-cta:focus-visible { outline: 2px solid #b84a27; outline-offset: 2px; }"
+    },
+    {
+      "name": "Book Card",
+      "kind": "card",
+      "refersTo": "book-card",
+      "description": "2:3 cover book card with category tag, rating, stock badge, VNĐ price, and quick add.",
+      "html": "<article class=\"ds-book-card\"><div class=\"ds-book-cover\">2:3 Cover</div><div class=\"ds-book-meta\"><span class=\"ds-tag\">Văn học</span><h4>Tên sách mẫu</h4><p class=\"ds-price\">125.000 ₫</p></div></article>",
+      "css": ".ds-book-card { background: #fffefa; border: 1px solid #dfd5c4; border-radius: 16px; overflow: hidden; width: 220px; } .ds-book-cover { aspect-ratio: 2 / 3; background: #efe8da; display: flex; align-items: center; justify-content: center; color: #5e574e; font-size: 12px; } .ds-book-meta { padding: 12px; } .ds-tag { font-size: 11px; background: #e7f0ec; color: #1b4d3e; padding: 2px 8px; border-radius: 6px; font-weight: 600; } .ds-price { color: #b84a27; font-weight: 700; margin-top: 6px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "description": "Removable active filter indicator synced with URL query parameters.",
+      "html": "<button class=\"ds-chip\">NXB: Trẻ ×</button>",
+      "css": ".ds-chip { background: #e7f0ec; color: #1b4d3e; border: 1px solid rgba(27,77,62,0.2); border-radius: 9999px; padding: 4px 12px; font-size: 12px; font-weight: 500; cursor: pointer; } .ds-chip:hover { background: #d7e7df; }"
+    },
+    {
+      "name": "Form Input",
+      "kind": "input",
+      "description": "Standard text/search/price field on ivory surface with stone border.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Tìm tên sách hoặc ISBN...\" />",
+      "css": ".ds-input { background: #fffefa; border: 1px solid #dfd5c4; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: #1c1917; width: 100%; } .ds-input:focus { outline: 2px solid #1b4d3e; outline-offset: 1px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Contemporary Linen Shelf",
+    "overview": "HiHIBookstore pairs the tactile warmth of a sunlit Vietnamese independent bookshop with the structural precision of an inventory-safe e-commerce catalog. Rather than defaulting to generic SaaS blues or cliché cream-and-serif templates, the system grounds every storefront and back-office surface in unbleached linen (#F6F2E9), crisp ivory cards (#FFFEFA), deep bookcloth forest (#1B4D3E), and bookmark terracotta (#B84A27). Customer-facing discovery surfaces lean editorial and inviting with spacious shelf grids and 2:3 book-jacket proportions. Operational surfaces shift cleanly into disciplined, scan-first utility with tabular numerals, explicit state pills, and predictable controls.",
+    "keyCharacteristics": [
+      "Warm unbleached linen canvas paired with deep bookcloth forest and terracotta accents.",
+      "Native Vietnamese diacritic clarity powered by Be Vietnam Pro body typography and Bricolage Grotesque display headings.",
+      "Strict 2:3 aspect ratio discipline for every book cover across cards, detail pages, cart rows, and admin tables.",
+      "Non-color-only state vocabulary pairing semantic icons with explicit status text for stock levels and order lifecycles."
+    ],
+    "rules": [
+      { "name": "The Earned Accent Rule", "body": "Never spend Bookmark Terracotta (#B84A27) on passive containers, borders, or informational badges; keep it anchored to pricing, active cart badge counts, and purchase CTAs.", "section": "colors" },
+      { "name": "The No-Border-Bar Rule", "body": "Status summaries and KPI cards use rounded containers with icon badges and full borders, never single-side accent stripes.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do enforce aspect-[2/3] on every book cover frame and reset image error state when src changes.",
+      "Do synchronize all /books filter criteria with URL query parameters via useSearchParams.",
+      "Do pair every status color with an icon and explicit text label.",
+      "Do format every VNĐ currency amount, stock number, and table quantity with tabular-nums."
+    ],
+    "donts": [
+      "Don't place heavy multi-criteria filter sidebars on HomePage; keep full filtering dedicated to /books.",
+      "Don't place kickers/eyebrows, section numbers, or gradient text treatments on headings.",
+      "Don't use JetBrains Mono for prose or decoration; reserve it exclusively for ISBNs, voucher codes, and #ID numbers.",
+      "Don't modify or bypass useAuthStore, useCartStore, + Thêm nhanh, or Cloudinary upload flows."
+    ]
+  }
+}

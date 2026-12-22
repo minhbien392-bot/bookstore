@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model Authors {
+  Id    Int     @id(map: "PK__Authors__3214EC07636B40EC") @default(autoincrement())
+  Name  String  @unique(map: "UQ__Authors__737584F65FB1EDE5") @db.NVarChar(150)
+  Bio   String? @db.NVarChar(Max)
+  Books Books[]
+}
+
+model Books {
+  Id          Int          @id(map: "PK__Books__3214EC075F954F33") @default(autoincrement())
+  Title       String       @db.NVarChar(255)
+  ISBN        String       @unique(map: "UQ__Books__447D36EA25E19E30") @db.VarChar(20)
+  PublishYear Int
+  Price       Int
+  Stock       Int          @default(0, map: "DF__Books__Stock__59FA5E80")
+  Description String?      @db.NVarChar(Max)
+  CoverUrl    String?      @db.NVarChar(500)
+  AvgRating   Decimal      @default(0.00, map: "DF__Books__AvgRating__5AEE82B9") @db.Decimal(3, 2)
+  ReviewCount Int          @default(0, map: "DF__Books__ReviewCou__5BE2A6F2")
+  AuthorId    Int
+  PublisherId Int
+  CategoryId  Int
+  CreatedAt   DateTime     @default(now(), map: "DF__Books__CreatedAt__5CD6CB2B")
+  Authors     Authors      @relation(fields: [AuthorId], references: [Id], onUpdate: NoAction, map: "FK_Books_Authors")
+  Categories  Categories   @relation(fields: [CategoryId], references: [Id], onUpdate: NoAction, map: "FK_Books_Categories")
+  Publishers  Publishers   @relation(fields: [PublisherId], references: [Id], onUpdate: NoAction, map: "FK_Books_Publishers")
+  OrderItems  OrderItems[]
+  Reviews     Reviews[]
+
+  @@index([AuthorId, CategoryId, PublisherId, Price, AvgRating], map: "IX_Books_Filter")
+}
+
+model Categories {
+  Id    Int     @id(map: "PK__Categori__3214EC071A1790A3") @default(autoincrement())
+  Name  String  @unique(map: "UQ__Categori__737584F68014FB9C") @db.NVarChar(100)
+  Books Books[]
+}
+
+model OrderItems {
+  Id              Int    @id(map: "PK__OrderIte__3214EC07C1FBCB3A") @default(autoincrement())
+  OrderId         Int
+  BookId          Int
+  Quantity        Int
+  PriceAtPurchase Int
+  Books           Books  @relation(fields: [BookId], references: [Id], onUpdate: NoAction, map: "FK_OrderItems_Books")
+  Orders          Orders @relation(fields: [OrderId], references: [Id], onDelete: Cascade, onUpdate: NoAction, map: "FK_OrderItems_Orders")
+}
+
+model Orders {
+  Id              Int          @id(map: "PK__Orders__3214EC07EDAC6A17") @default(autoincrement())
+  UserId          Int
+  VoucherId       Int?
+  Status          String       @default("PENDING", map: "DF__Orders__Status__6EF57B66") @db.VarChar(20)
+  Subtotal        Int
+  DiscountAmount  Int          @default(0, map: "DF__Orders__Discount__6FE99F9F")
+  TotalAmount     Int
+  ReceiverName    String       @db.NVarChar(150)
+  ReceiverPhone   String       @db.VarChar(20)
+  ShippingAddress String       @db.NVarChar(500)
+  CreatedAt       DateTime     @default(now(), map: "DF__Orders__CreatedA__70DDC3D8")
+  UpdatedAt       DateTime     @default(now(), map: "DF__Orders__UpdatedA__71D1E811")
+  OrderItems      OrderItems[]
+  Users           Users        @relation(fields: [UserId], references: [Id], onUpdate: NoAction, map: "FK_Orders_Users")
+  Vouchers        Vouchers?    @relation(fields: [VoucherId], references: [Id], onDelete: NoAction, onUpdate: NoAction, map: "FK_Orders_Vouchers")
+
+  @@index([UserId, Status], map: "IX_Orders_User_Status")
+}
+
+model Publishers {
+  Id    Int     @id(map: "PK__Publishe__3214EC07A90EF786") @default(autoincrement())
+  Name  String  @unique(map: "UQ__Publishe__737584F65731E0C0") @db.NVarChar(150)
+  Books Books[]
+}
+
+model Reviews {
+  Id        Int      @id(map: "PK__Reviews__3214EC0791DD18F0") @default(autoincrement())
+  UserId    Int
+  BookId    Int
+  Rating    Int
+  Comment   String?  @db.NVarChar(Max)
+  CreatedAt DateTime @default(now(), map: "DF__Reviews__Created__7F2BE32F")
+  Books     Books    @relation(fields: [BookId], references: [Id], onDelete: Cascade, onUpdate: NoAction, map: "FK_Reviews_Books")
+  Users     Users    @relation(fields: [UserId], references: [Id], onUpdate: NoAction, map: "FK_Reviews_Users")
+
+  @@unique([UserId, BookId], map: "UQ_Reviews_User_Book")
+}
+
+model sysdiagrams {
+  name         String @db.NVarChar(128)
+  principal_id Int
+  diagram_id   Int    @id(map: "PK__sysdiagr__C2B05B61D04A0DBC") @default(autoincrement())
+  version      Int?
+  definition   Bytes?
+
+  @@unique([principal_id, name], map: "UK_principal_name")
+}
+
+model Users {
+  Id           Int       @id(map: "PK__Users__3214EC07EC283DC8") @default(autoincrement())
+  Email        String    @unique(map: "UQ__Users__A9D105345D6DC9FB") @db.NVarChar(150)
+  PasswordHash String    @db.NVarChar(255)
+  FullName     String    @db.NVarChar(150)
+  Role         String    @default("CUSTOMER", map: "DF__Users__Role__4BAC3F29") @db.NVarChar(20)
+  CreatedAt    DateTime  @default(now(), map: "DF__Users__CreatedAt__4CA06362")
+  Orders       Orders[]
+  Reviews      Reviews[]
+}
+
+model Vouchers {
+  Id            Int      @id(map: "PK__Vouchers__3214EC07589EF511") @default(autoincrement())
+  Code          String   @unique(map: "UQ__Vouchers__A25C5AA74C92B5CF") @db.VarChar(50)
+  DiscountType  String   @db.VarChar(20)
+  DiscountValue Int
+  MinOrderValue Int      @default(0, map: "DF__Vouchers__MinOrd__66603565")
+  MaxDiscount   Int?
+  StartDate     DateTime
+  EndDate       DateTime
+  UsageLimit    Int
+  UsedCount     Int      @default(0, map: "DF__Vouchers__UsedCo__6754599E")
+  IsActive      Boolean  @default(true, map: "DF__Vouchers__IsActi__68487DD7")
+  Orders        Orders[]
+}
